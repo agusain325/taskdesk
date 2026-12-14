@@ -915,9 +915,10 @@ export function navUrl(input: string): string | null {
     }
   }
   if (/^[a-z][a-z0-9+.-]*:/i.test(s) && !/^[a-z0-9.-]+:\d+/i.test(s)) return null;
-  if (/\s/.test(s) || !/^[^/]+\.[^/]+|^localhost(:\d+)?(\/|$)/i.test(s)) return null;
+  // A bracketed IPv6 address ([::1]:3000) is an address too, as in Chrome.
+  if (/\s/.test(s) || !/^[^/]+\.[^/]+|^localhost(:\d+)?(\/|$)|^\[[0-9a-f:.]+\](:\d+)?(\/|$)/i.test(s)) return null;
   try {
-    return new URL(`${/^localhost|^127\./i.test(s) ? 'http' : 'https'}://${s}`).href;
+    return new URL(`${/^localhost|^127\.|^\[::1\]/i.test(s) ? 'http' : 'https'}://${s}`).href;
   } catch {
     return null;
   }

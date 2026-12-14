@@ -58,6 +58,11 @@ test('address bar: http(s) only', () => {
   assert.equal(navUrl('stripe.com'), 'https://stripe.com/');
   assert.equal(navUrl('https://a.example/x?y=1'), 'https://a.example/x?y=1');
   assert.equal(navUrl('localhost:5173'), 'http://localhost:5173/');
+  assert.equal(navUrl('[::1]:3000'), 'http://[::1]:3000/');
+  assert.equal(navUrl('[::1]/x'), 'http://[::1]/x');
+  assert.equal(navUrl('[2001:db8::5]:8443'), 'https://[2001:db8::5]:8443/');
+  assert.equal(navUrl('[not ipv6]'), null);
+  assert.equal(navUrl('[]'), null);
   assert.equal(navUrl('javascript:alert(1)'), null);
   assert.equal(navUrl('file:///etc/passwd'), null);
   assert.equal(navUrl('chrome://settings'), null);
