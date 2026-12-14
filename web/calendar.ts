@@ -3,9 +3,13 @@ import { t, uiLocale } from "./i18n.ts";
 const pad = (n: number) => String(n).padStart(2, "0");
 /** "YYYY-MM-DD" of a local date. */
 export const dayKey = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+/** The local Date of a "YYYY-MM-DD" day, or null when the text is no real day (2026-02-31, 2026-13-01). */
 export const parseDay = (v: string) => {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
-  return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+  if (!m) return null;
+  const d = new Date(+m[1], +m[2] - 1, +m[3]);
+  // Date rolls an overflow over (Feb 31 → Mar 3): a day that does not come back as written is not a real day.
+  return dayKey(d) === v ? d : null;
 };
 export const plusDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 
