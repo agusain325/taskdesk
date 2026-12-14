@@ -27,6 +27,7 @@ const msg = (id, from, text, labels = ['INBOX'], extra = {}) => ({
 test('parseAddress and stripQuoted', () => {
   assert.deepEqual(s.parseAddress('"Jane Weber" <Jane@Example.com>'), { name: 'Jane Weber', email: 'jane@example.com' })
   assert.deepEqual(s.parseAddress('bob@example.com'), { name: 'bob@example.com', email: 'bob@example.com' })
+  assert.deepEqual(s.parseAddress(String.raw`"Robert \"Bob\" Smith" <Bob@Example.com>`), { name: 'Robert "Bob" Smith', email: 'bob@example.com' })
   assert.equal(s.stripQuoted('Sounds good.\n\nOn Mon, 1 Dec 2026 at 10:00, Jane <j@example.com> wrote:\n> old'), 'Sounds good.')
   assert.equal(s.stripQuoted('Passt.\nAm 01.12.2026 um 10:00 schrieb Jane <j@example.com>:\nalt'), 'Passt.')
   assert.equal(s.stripQuoted('a\n> quoted\nb'), 'a\nb')
